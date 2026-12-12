@@ -1,4 +1,3 @@
-
 import React, { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { Heart, Sparkles } from "lucide-react";
@@ -6,23 +5,23 @@ import "./IntroPage5.css";
 
 const wishPhotos = [
   {
-    src: `${import.meta.env.BASE_URL}images/wish-photo-1.jpeg`,
+    src: "/images/wish-photo-1.jpeg",
     caption: "A little moment, made beautiful by you.",
   },
   {
-    src: `${import.meta.env.BASE_URL}images/wish-photo-2.jpeg`,
+    src: "/images/wish-photo-2.jpeg",
     caption: "Some smiles stay in the heart forever.",
   },
   {
-    src: `${import.meta.env.BASE_URL}images/wish-photo-3.jpeg`,
+    src: "/images/wish-photo-3.jpeg",
     caption: "You make ordinary moments feel special.",
   },
   {
-    src: `${import.meta.env.BASE_URL}images/wish-photo-4.jpeg`,
+    src: "/images/wish-photo-4.jpeg",
     caption: "A beautiful soul deserves beautiful wishes.",
   },
   {
-    src: `${import.meta.env.BASE_URL}images/wish-photo-5.jpeg`,
+    src: "/images/wish-photo-5.jpeg",
     caption: "And this little wish is just for you.",
   },
 ];
@@ -37,7 +36,6 @@ function IntroPage5({ onNext }) {
   // BACKGROUND MUSIC
   useEffect(() => {
     const audio = audioRef.current;
-
     if (!audio) return;
 
     audio.volume = 0.65;
@@ -49,10 +47,7 @@ function IntroPage5({ onNext }) {
       }
     };
 
-    // Try automatic playback
     playMusic();
-
-    // Retry when the visitor interacts with the page
     window.addEventListener("pointerdown", playMusic);
     window.addEventListener("keydown", playMusic);
 
@@ -63,13 +58,17 @@ function IntroPage5({ onNext }) {
     };
   }, []);
 
+  // Reset error whenever photoIndex changes
+  useEffect(() => {
+    setImageError(false);
+  }, [photoIndex]);
+
   useEffect(() => {
     if (finished) return;
 
     const timer = setTimeout(() => {
       if (photoIndex < wishPhotos.length - 1) {
         setPhotoIndex((prev) => prev + 1);
-        setImageError(false);
       } else {
         setFinished(true);
       }
@@ -82,11 +81,10 @@ function IntroPage5({ onNext }) {
 
   return (
     <main className="intro5-screen">
-
       {/* BACKGROUND MUSIC */}
       <audio
         ref={audioRef}
-        src={`${import.meta.env.BASE_URL}music/background-music11.mp3`}
+        src="/music/background-music11.mp3"
         autoPlay
         loop
         preload="auto"
@@ -146,9 +144,7 @@ function IntroPage5({ onNext }) {
                   <div className="intro5-image-error">
                     <Heart size={34} />
                     <p>Photo {photoIndex + 1} could not be loaded.</p>
-                    <small>
-                      Check the image name inside public/images.
-                    </small>
+                    <small>Looking for: public{currentPhoto.src}</small>
                   </div>
                 )}
 
