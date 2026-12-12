@@ -1,0 +1,688 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600&family=Italiana&display=swap');
+
+/* =====================================
+   GLOBAL PAGE
+===================================== */
+
+* {
+  box-sizing: border-box;
+}
+
+.intro2-page {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  height: 100dvh;
+  min-height: 480px;
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  isolation: isolate;
+
+  background: #030303;
+  color: #f5ead9;
+
+  font-family: 'Cormorant Garamond', serif;
+}
+
+/* =====================================
+   CINEMATIC BACKGROUND
+===================================== */
+
+.intro2-background {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+
+  background:
+    radial-gradient(
+      ellipse at 50% 48%,
+      rgba(91, 67, 39, 0.13),
+      transparent 55%
+    ),
+    #030303;
+}
+
+/* Film grain */
+
+.intro2-grain {
+  position: absolute;
+  inset: -50%;
+  width: 200%;
+  height: 200%;
+  pointer-events: none;
+
+  opacity: 0.12;
+
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.35'/%3E%3C/svg%3E");
+
+  animation: intro2-grain-move 0.3s steps(2) infinite;
+}
+
+@keyframes intro2-grain-move {
+  0% { transform: translate(0, 0); }
+  25% { transform: translate(2%, -1%); }
+  50% { transform: translate(-1%, 2%); }
+  75% { transform: translate(1%, 1%); }
+  100% { transform: translate(-2%, -1%); }
+}
+
+/* Soft golden light */
+
+.intro2-glow {
+  position: absolute;
+  width: 420px;
+  height: 420px;
+  border-radius: 50%;
+  filter: blur(130px);
+  opacity: 0.10;
+  pointer-events: none;
+}
+
+.intro2-glow-one {
+  background: #b58b4c;
+  top: 5%;
+  left: 8%;
+  animation: intro2-glow-move 14s ease-in-out infinite alternate;
+}
+
+.intro2-glow-two {
+  background: #76558b;
+  bottom: 0;
+  right: 5%;
+  animation: intro2-glow-move 16s ease-in-out infinite alternate-reverse;
+}
+
+@keyframes intro2-glow-move {
+  from {
+    transform: translate(0, 0) scale(0.8);
+  }
+
+  to {
+    transform: translate(90px, -60px) scale(1.2);
+  }
+}
+
+/* =====================================
+   GOLDEN PARTICLES
+===================================== */
+
+.intro2-particle {
+  position: absolute;
+  width: 2px;
+  height: 2px;
+  border-radius: 50%;
+
+  background: #e5c78d;
+  box-shadow: 0 0 10px #d8b77d;
+
+  opacity: 0;
+
+  animation: intro2-particle-float 7s ease-in-out infinite;
+}
+
+@keyframes intro2-particle-float {
+  0% {
+    transform: translateY(20px) scale(0.5);
+    opacity: 0;
+  }
+
+  30% {
+    opacity: 0.7;
+  }
+
+  70% {
+    opacity: 0.4;
+  }
+
+  100% {
+    transform: translateY(-110px) scale(1.5);
+    opacity: 0;
+  }
+}
+
+/* =====================================
+   MAIN CONTENT
+===================================== */
+
+.intro2-content {
+  position: relative;
+  z-index: 2;
+
+  width: min(950px, 90%);
+  min-height: 320px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  text-align: center;
+}
+
+/* =====================================
+   CREDIT ANIMATION
+===================================== */
+
+.intro2-credit {
+  width: 100%;
+  padding: 20px;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  animation: intro2-credit-in 3s ease both;
+}
+
+@keyframes intro2-credit-in {
+  0% {
+    opacity: 0;
+    transform: translateY(20px) scale(0.96);
+    filter: blur(8px);
+  }
+
+  15% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    filter: blur(0);
+  }
+
+  75% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    filter: blur(0);
+  }
+
+  100% {
+    opacity: 0;
+    transform: translateY(-15px) scale(1.02);
+    filter: blur(5px);
+  }
+}
+
+/* =====================================
+   CREDIT NUMBER
+===================================== */
+
+.intro2-credit-number {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 13px;
+  font-weight: 400;
+  letter-spacing: 9px;
+
+  color: #c9ad7a;
+
+  margin-bottom: 32px;
+  opacity: 0.9;
+}
+
+/* =====================================
+   DECORATIVE GOLDEN LINES
+===================================== */
+
+.intro2-line {
+  width: 75px;
+  height: 1px;
+
+  background: linear-gradient(
+    90deg,
+    transparent,
+    #d8bd88,
+    transparent
+  );
+
+  margin-bottom: 32px;
+  opacity: 0.8;
+}
+
+.intro2-line-bottom {
+  margin-top: 32px;
+  margin-bottom: 0;
+}
+
+/* =====================================
+   LUXURY MAIN TYPOGRAPHY
+===================================== */
+
+.intro2-credit h1 {
+  max-width: 900px;
+  margin: 0;
+  padding: 0 15px;
+
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(34px, 4.5vw, 59px);
+  font-weight: 300;
+
+  line-height: 1.35;
+  letter-spacing: 1.5px;
+
+  color: #f1e9dc;
+
+  text-align: center;
+  text-wrap: balance;
+
+  text-shadow:
+    0 2px 15px rgba(225, 198, 151, 0.12);
+}
+
+/* =====================================
+   DIFFERENT CREDIT MOODS
+===================================== */
+
+/* Funny */
+
+.intro2-funny h1 {
+  font-family: 'Cormorant Garamond', serif;
+  font-weight: 400;
+  font-style: italic;
+  color: #e9d8bd;
+}
+
+/* Special */
+
+.intro2-special h1 {
+  font-family: 'Italiana', serif;
+  font-size: clamp(38px, 5vw, 65px);
+  font-weight: 400;
+
+  color: #e5c58e;
+  letter-spacing: 2px;
+}
+
+/* Emotional */
+
+.intro2-emotional h1 {
+  font-family: 'Cormorant Garamond', serif;
+  font-weight: 300;
+  font-style: italic;
+
+  color: #eee1d5;
+  letter-spacing: 1.8px;
+}
+
+/* Motivation */
+
+.intro2-motivation h1 {
+  font-family: 'Italiana', serif;
+  font-weight: 400;
+
+  color: #f0d7a6;
+  letter-spacing: 1.3px;
+}
+
+/* Final credit */
+
+.intro2-final-credit h1 {
+  font-family: 'Italiana', serif;
+  font-size: clamp(40px, 5.5vw, 72px);
+  font-weight: 400;
+
+  color: #e8c77a;
+  letter-spacing: 3px;
+
+  text-shadow:
+    0 0 20px rgba(232, 199, 122, 0.2),
+    0 0 55px rgba(232, 199, 122, 0.12);
+}
+
+/* =====================================
+   PROGRESS BAR
+===================================== */
+
+.intro2-progress {
+  position: absolute;
+  z-index: 3;
+
+  bottom: 55px;
+  left: 50%;
+
+  transform: translateX(-50%);
+
+  width: min(260px, 65%);
+
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  color: #a99779;
+
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 12px;
+  letter-spacing: 2px;
+}
+
+.intro2-progress-track {
+  flex: 1;
+  height: 1px;
+
+  background: rgba(255, 255, 255, 0.15);
+  overflow: hidden;
+}
+
+.intro2-progress-fill {
+  height: 100%;
+
+  background: #c7a66d;
+
+  transition: width 0.5s ease;
+
+  box-shadow: 0 0 8px #c7a66d;
+}
+
+/* =====================================
+   FOOTER
+===================================== */
+
+.intro2-footer {
+  position: absolute;
+  bottom: 22px;
+  left: 0;
+
+  width: 100%;
+
+  text-align: center;
+
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 11px;
+  letter-spacing: 4px;
+
+  color: rgba(205, 185, 145, 0.42);
+}
+
+/* =====================================
+   FINAL LET'S GO SCREEN
+===================================== */
+
+.intro2-ending {
+  width: 100%;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  animation: intro2-ending-reveal 1.5s ease both;
+}
+
+@keyframes intro2-ending-reveal {
+  from {
+    opacity: 0;
+    transform: scale(0.8);
+    filter: blur(12px);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1);
+    filter: blur(0);
+  }
+}
+
+.intro2-ending-small {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 13px;
+  letter-spacing: 5px;
+
+  color: #c0a16d;
+  margin-bottom: 20px;
+}
+
+.intro2-ending h1 {
+  margin: 0;
+
+  font-family: 'Italiana', serif;
+  font-size: clamp(48px, 10vw, 100px);
+  font-weight: 400;
+
+  letter-spacing: 9px;
+
+  color: #f1d79e;
+
+  text-shadow:
+    0 0 15px rgba(222, 182, 104, 0.45),
+    0 0 55px rgba(222, 182, 104, 0.2);
+
+  animation: intro2-title-glow 3s ease-in-out infinite alternate;
+}
+
+@keyframes intro2-title-glow {
+  from {
+    text-shadow: 0 0 15px rgba(222, 182, 104, 0.35);
+  }
+
+  to {
+    text-shadow:
+      0 0 25px rgba(222, 182, 104, 0.8),
+      0 0 65px rgba(222, 182, 104, 0.35);
+  }
+}
+
+.intro2-ending-star {
+  margin: 15px 0 28px;
+
+  font-size: 23px;
+  color: #e9c985;
+
+  animation: intro2-star-spin 8s linear infinite;
+}
+
+@keyframes intro2-star-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* LET'S GO BUTTON */
+
+.intro2-letsgo-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+
+  min-width: 175px;
+  padding: 15px 27px;
+
+  border: 1px solid rgba(225, 193, 133, 0.75);
+  border-radius: 50px;
+
+  background: rgba(194, 154, 91, 0.08);
+
+  color: #f1d79e;
+
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 16px;
+  font-weight: 500;
+  letter-spacing: 4px;
+
+  cursor: pointer;
+
+  transition: all 0.4s ease;
+
+  box-shadow:
+    0 0 25px rgba(194, 154, 91, 0.08);
+}
+
+.intro2-letsgo-button span {
+  font-size: 21px;
+  transition: transform 0.3s ease;
+}
+
+.intro2-letsgo-button:hover {
+  background: rgba(194, 154, 91, 0.2);
+
+  box-shadow:
+    0 0 35px rgba(194, 154, 91, 0.25),
+    0 0 70px rgba(194, 154, 91, 0.08);
+
+  transform: translateY(-3px);
+}
+
+.intro2-letsgo-button:hover span {
+  transform: translateX(5px);
+}
+
+.intro2-letsgo-button:active {
+  transform: scale(0.96);
+}
+
+/* =====================================
+   TABLET RESPONSIVE
+===================================== */
+
+@media (max-width: 900px) {
+  .intro2-credit h1 {
+    max-width: 680px;
+    font-size: clamp(30px, 5vw, 43px);
+  }
+
+  .intro2-special h1 {
+    font-size: clamp(35px, 6vw, 52px);
+  }
+
+  .intro2-final-credit h1 {
+    font-size: clamp(40px, 7vw, 60px);
+  }
+}
+
+/* =====================================
+   MOBILE RESPONSIVE
+===================================== */
+
+@media (max-width: 600px) {
+  .intro2-page {
+    min-height: 100svh;
+    height: 100svh;
+  }
+
+  .intro2-content {
+    width: 90%;
+    min-height: 260px;
+  }
+
+  .intro2-credit {
+    padding: 15px;
+  }
+
+  .intro2-credit-number {
+    font-size: 11px;
+    letter-spacing: 7px;
+    margin-bottom: 24px;
+  }
+
+  .intro2-line {
+    width: 50px;
+    margin-bottom: 24px;
+  }
+
+  .intro2-credit h1 {
+    font-size: clamp(29px, 8vw, 39px);
+    line-height: 1.45;
+    letter-spacing: 0.8px;
+    padding: 0 4px;
+  }
+
+  .intro2-funny h1 {
+    font-size: clamp(27px, 7.5vw, 36px);
+  }
+
+  .intro2-special h1 {
+    font-size: clamp(34px, 9vw, 45px);
+  }
+
+  .intro2-motivation h1 {
+    font-size: clamp(29px, 8vw, 38px);
+  }
+
+  .intro2-final-credit h1 {
+    font-size: clamp(37px, 10vw, 49px);
+  }
+
+  .intro2-line-bottom {
+    margin-top: 24px;
+  }
+
+  .intro2-progress {
+    bottom: 55px;
+    width: 68%;
+  }
+
+  .intro2-footer {
+    bottom: 20px;
+    font-size: 9px;
+    letter-spacing: 2.5px;
+  }
+
+  .intro2-ending-small {
+    font-size: 10px;
+    letter-spacing: 3px;
+  }
+
+  .intro2-ending h1 {
+    font-size: clamp(43px, 13vw, 68px);
+    letter-spacing: 5px;
+  }
+
+  .intro2-letsgo-button {
+    min-width: 155px;
+    padding: 14px 22px;
+    font-size: 14px;
+  }
+
+  .intro2-glow {
+    width: 250px;
+    height: 250px;
+    filter: blur(90px);
+  }
+}
+
+/* =====================================
+   SHORT DESKTOP SCREENS
+===================================== */
+
+@media (max-height: 600px) and (min-width: 601px) {
+  .intro2-content {
+    min-height: 220px;
+  }
+
+  .intro2-credit h1 {
+    font-size: 32px;
+  }
+
+  .intro2-credit-number {
+    margin-bottom: 12px;
+  }
+
+  .intro2-line {
+    margin-bottom: 16px;
+  }
+
+  .intro2-line-bottom {
+    margin-top: 16px;
+  }
+
+  .intro2-progress {
+    bottom: 35px;
+  }
+
+  .intro2-footer {
+    bottom: 12px;
+  }
+}
+
+/* =====================================
+   ACCESSIBILITY
+===================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .intro2-credit,
+  .intro2-ending,
+  .intro2-particle,
+  .intro2-glow,
+  .intro2-grain {
+    animation: none !important;
+  }
+}

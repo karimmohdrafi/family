@@ -182,3 +182,71 @@
     border-right-color: var(--border);
   }
 }
+
+.next-surprise {
+  width: 100%;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  text-align: center;
+  color: #ffe5f4;
+  background:
+    radial-gradient(circle at 50% 45%, rgba(180, 75, 145, 0.2), transparent 45%),
+    linear-gradient(135deg, #090711, #190d20, #0b0915);
+}
+
+.step14-content {
+  padding: 25px;
+  animation: step14Reveal 1.2s ease both;
+}
+
+.step14-content p {
+  color: #dca9d0;
+  font-size: 11px;
+  letter-spacing: 5px;
+}
+
+.step14-content h1 {
+  margin: 20px 0;
+  font-family: "Great Vibes", cursive;
+  font-size: clamp(48px, 7vw, 82px);
+  font-weight: 400;
+  text-shadow: 0 0 25px rgba(255, 151, 220, 0.4);
+}
+
+.step14-content span {
+  display: block;
+  color: #c5aec6;
+  font-size: 18px;
+}
+
+.step14-content button {
+  margin-top: 35px;
+  padding: 14px 32px;
+  border: 1px solid rgba(255, 190, 231, 0.6);
+  border-radius: 30px;
+  color: #35172c;
+  background: linear-gradient(100deg, #f8c4df, #ffe8f4);
+  font-size: 15px;
+  letter-spacing: 1px;
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+
+.step14-content button:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 0 25px rgba(255, 164, 216, 0.5);
+}
+
+@keyframes step14Reveal {
+  from {
+    opacity: 0;
+    transform: translateY(25px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

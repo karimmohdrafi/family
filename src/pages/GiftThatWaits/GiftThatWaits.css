@@ -1,0 +1,623 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Italiana&family=Poppins:wght@300;400;500;600&display=swap');
+
+* {
+  box-sizing: border-box;
+}
+
+.scratch-page {
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+  min-height: 100svh;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 35px 20px 25px;
+  isolation: isolate;
+  background:
+    radial-gradient(ellipse at 50% 45%, #29203c 0%, #151020 48%, #090711 100%);
+  color: #fff4e8;
+  font-family: 'Poppins', sans-serif;
+}
+
+.scratch-page audio {
+  display: none;
+}
+
+/* BACKGROUND GLOWS */
+
+.scratch-bg-glow {
+  position: absolute;
+  z-index: -2;
+  width: 420px;
+  height: 420px;
+  border-radius: 50%;
+  filter: blur(100px);
+  pointer-events: none;
+  opacity: 0.22;
+}
+
+.scratch-glow-one {
+  top: -180px;
+  left: -130px;
+  background: #a65c9a;
+}
+
+.scratch-glow-two {
+  right: -160px;
+  bottom: -150px;
+  background: #b78a4e;
+}
+
+.scratch-glow-three {
+  top: 35%;
+  left: 40%;
+  width: 300px;
+  height: 300px;
+  background: #714c9e;
+  opacity: 0.12;
+}
+
+/* STARS */
+
+.scratch-stars {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+
+.scratch-stars span {
+  position: absolute;
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: #ffe5b5;
+  box-shadow: 0 0 9px #f8d9a0;
+  animation: scratchTwinkle 3s ease-in-out infinite;
+}
+
+@keyframes scratchTwinkle {
+  0%, 100% {
+    opacity: 0.2;
+    transform: scale(0.7);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.5);
+  }
+}
+
+/* FLOATING PARTICLES */
+
+.scratch-particles {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.scratch-particles span {
+  position: absolute;
+  bottom: -30px;
+  color: rgba(255, 218, 163, 0.55);
+  font-size: 15px;
+  animation: scratchFloat linear infinite;
+}
+
+@keyframes scratchFloat {
+  0% {
+    transform: translateY(0) rotate(0deg);
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.8;
+  }
+  85% {
+    opacity: 0.5;
+  }
+  100% {
+    transform: translateY(-110vh) rotate(250deg);
+    opacity: 0;
+  }
+}
+
+/* HEADER */
+
+.scratch-header {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.scratch-eyebrow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  color: #d8b887;
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 4px;
+  margin-bottom: 12px;
+}
+
+.scratch-eyebrow svg {
+  color: #eacb99;
+}
+
+.scratch-header h1 {
+  margin: 0;
+  font-family: 'Italiana', serif;
+  font-weight: 400;
+  font-size: clamp(35px, 5vw, 57px);
+  line-height: 1.05;
+  letter-spacing: 1px;
+  color: #fff4e9;
+}
+
+.scratch-header h1 span {
+  display: block;
+  margin-top: 5px;
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-size: 1.04em;
+  color: #e7c18e;
+}
+
+.scratch-header > p {
+  margin: 13px 0 0;
+  color: rgba(255, 239, 220, 0.62);
+  font-size: 12px;
+  letter-spacing: 1px;
+  font-weight: 300;
+}
+
+/* SCRATCH CARD SECTION */
+
+.scratch-card-section {
+  position: relative;
+  z-index: 2;
+  width: min(100%, 550px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* CARD */
+
+.scratch-card {
+  position: relative;
+  width: 100%;
+  height: 290px;
+  border-radius: 20px;
+  padding: 13px;
+  overflow: hidden;
+  background: linear-gradient(135deg, #f2d9ae, #a77a4d, #f8e7c9, #b78c5b);
+  box-shadow:
+    0 25px 75px rgba(0, 0, 0, 0.45),
+    0 0 45px rgba(217, 174, 112, 0.13),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.55);
+}
+
+.scratch-card::before {
+  content: "";
+  position: absolute;
+  inset: 5px;
+  z-index: 1;
+  border: 1px solid rgba(100, 65, 32, 0.35);
+  border-radius: 15px;
+  pointer-events: none;
+}
+
+.scratch-card-revealed {
+  box-shadow:
+    0 25px 75px rgba(0, 0, 0, 0.4),
+    0 0 65px rgba(224, 178, 111, 0.2);
+}
+
+/* REVEALED CONTENT */
+
+.scratch-message {
+  position: absolute;
+  inset: 13px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 20px;
+  overflow: hidden;
+  border-radius: 10px;
+  background:
+    radial-gradient(circle at 50% 0%, rgba(166, 112, 153, 0.25), transparent 65%),
+    linear-gradient(145deg, #251b31, #171321 75%);
+}
+
+.scratch-message::before {
+  content: "";
+  position: absolute;
+  inset: 9px;
+  border: 1px solid rgba(220, 185, 137, 0.24);
+  border-radius: 8px;
+  pointer-events: none;
+}
+
+.scratch-message-icon {
+  color: #e9bd91;
+  margin-bottom: 5px;
+  filter: drop-shadow(0 0 12px rgba(233, 189, 145, 0.4));
+}
+
+.scratch-message-content {
+  width: 100%;
+  position: relative;
+  z-index: 2;
+}
+
+.scratch-message-content h2 {
+  margin: 0;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(30px, 5vw, 42px);
+  font-weight: 600;
+  font-style: italic;
+  color: #f5d5aa;
+}
+
+.scratch-tease {
+  margin: 4px 0 0;
+  font-size: 14px;
+  color: #f6e9dc;
+  letter-spacing: 0.5px;
+}
+
+.scratch-message-divider {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: 8px auto;
+  width: 120px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #c69d70, transparent);
+  color: #e9c28d;
+}
+
+.scratch-message-divider span {
+  padding: 0 8px;
+  background: #201829;
+}
+
+.scratch-after {
+  margin: 0;
+  color: #d8b98f;
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-size: 21px;
+}
+
+.scratch-message-content h3 {
+  max-width: 420px;
+  margin: 7px auto 0;
+  color: #fff0df;
+  font-family: 'Cormorant Garamond', serif;
+  font-weight: 600;
+  font-size: clamp(22px, 4vw, 30px);
+  line-height: 1.15;
+}
+
+.scratch-gift-emoji {
+  display: inline-block;
+  margin-left: 8px;
+  font-family: sans-serif;
+  font-size: 24px;
+}
+
+.scratch-little-hearts {
+  margin-top: 8px;
+  color: #e6b78f;
+  letter-spacing: 9px;
+  font-size: 15px;
+}
+
+/* HIDDEN MESSAGE */
+
+.scratch-hidden-hint {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  color: #d5b68d;
+  gap: 10px;
+}
+
+.scratch-hidden-hint svg {
+  filter: drop-shadow(0 0 12px rgba(220, 180, 120, 0.4));
+}
+
+.scratch-hidden-hint p {
+  margin: 0;
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-size: 23px;
+}
+
+/* SCRATCH CANVAS */
+
+.scratch-canvas {
+  position: absolute;
+  inset: 13px;
+  z-index: 4;
+  width: calc(100% - 26px);
+  height: calc(100% - 26px);
+  border-radius: 10px;
+  cursor: crosshair;
+  touch-action: none;
+  transition: opacity 0.8s ease;
+}
+
+.scratch-canvas.is-scratching {
+  cursor: grabbing;
+}
+
+/* CARD CORNERS */
+
+.scratch-card-corner {
+  position: absolute;
+  z-index: 5;
+  width: 20px;
+  height: 20px;
+  border-color: rgba(255, 235, 197, 0.85);
+  border-style: solid;
+  pointer-events: none;
+}
+
+.scratch-corner-one {
+  top: 5px;
+  left: 5px;
+  border-width: 2px 0 0 2px;
+  border-radius: 8px 0 0;
+}
+
+.scratch-corner-two {
+  top: 5px;
+  right: 5px;
+  border-width: 2px 2px 0 0;
+  border-radius: 0 8px 0 0;
+}
+
+.scratch-corner-three {
+  bottom: 5px;
+  left: 5px;
+  border-width: 0 0 2px 2px;
+  border-radius: 0 0 0 8px;
+}
+
+.scratch-corner-four {
+  bottom: 5px;
+  right: 5px;
+  border-width: 0 2px 2px 0;
+  border-radius: 0 0 8px;
+}
+
+/* INSTRUCTION */
+
+.scratch-instruction {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 20px;
+  color: rgba(255, 235, 208, 0.72);
+  font-size: 11px;
+  letter-spacing: 1px;
+  text-align: center;
+}
+
+.scratch-instruction-icon {
+  color: #e4bd8d;
+  font-size: 17px;
+}
+
+/* GIFT BUTTON */
+
+.scratch-gift-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 13px;
+  min-width: 210px;
+  margin-top: 25px;
+  padding: 15px 27px;
+  border: 1px solid rgba(255, 226, 188, 0.7);
+  border-radius: 50px;
+  background: linear-gradient(135deg, #e6c18e, #b98958);
+  color: #291b20;
+  font-family: 'Poppins', sans-serif;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 2px;
+  cursor: pointer;
+  box-shadow:
+    0 10px 30px rgba(0, 0, 0, 0.25),
+    0 0 25px rgba(226, 187, 134, 0.16);
+  transition: box-shadow 0.3s ease;
+}
+
+.scratch-gift-button:hover {
+  box-shadow:
+    0 12px 35px rgba(0, 0, 0, 0.35),
+    0 0 35px rgba(226, 187, 134, 0.35);
+}
+
+.scratch-gift-button svg {
+  flex-shrink: 0;
+}
+
+/* FOOTER */
+
+.scratch-footer {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  margin-top: 35px;
+  color: rgba(238, 210, 177, 0.47);
+  font-size: 9px;
+  letter-spacing: 2.5px;
+}
+
+.scratch-footer svg {
+  color: #d4a47e;
+}
+
+/* TABLET */
+
+@media (max-width: 700px) {
+  .scratch-page {
+    padding: 30px 18px 22px;
+  }
+
+  .scratch-header {
+    margin-bottom: 28px;
+  }
+
+  .scratch-card-section {
+    width: min(100%, 500px);
+  }
+
+  .scratch-card {
+    height: 275px;
+  }
+}
+
+/* MOBILE */
+
+@media (max-width: 480px) {
+  .scratch-page {
+    min-height: 100svh;
+    padding: 25px 16px 20px;
+  }
+
+  .scratch-header {
+    margin-bottom: 25px;
+  }
+
+  .scratch-eyebrow {
+    gap: 8px;
+    font-size: 8px;
+    letter-spacing: 2.5px;
+  }
+
+  .scratch-header h1 {
+    font-size: clamp(34px, 10vw, 44px);
+  }
+
+  .scratch-header > p {
+    font-size: 10px;
+    letter-spacing: 0.5px;
+  }
+
+  .scratch-card {
+    height: 275px;
+    border-radius: 16px;
+    padding: 10px;
+  }
+
+  .scratch-message {
+    inset: 10px;
+    padding: 15px 12px;
+  }
+
+  .scratch-canvas {
+    inset: 10px;
+    width: calc(100% - 20px);
+    height: calc(100% - 20px);
+  }
+
+  .scratch-message-icon svg {
+    width: 25px;
+    height: 25px;
+  }
+
+  .scratch-message-content h2 {
+    font-size: 32px;
+  }
+
+  .scratch-tease {
+    font-size: 12px;
+  }
+
+  .scratch-after {
+    font-size: 19px;
+  }
+
+  .scratch-message-content h3 {
+    font-size: 24px;
+  }
+
+  .scratch-instruction {
+    gap: 7px;
+    font-size: 9px;
+    letter-spacing: 0.4px;
+    margin-top: 18px;
+  }
+
+  .scratch-gift-button {
+    margin-top: 22px;
+    padding: 14px 24px;
+  }
+
+  .scratch-footer {
+    margin-top: 30px;
+    font-size: 8px;
+    letter-spacing: 1.5px;
+  }
+}
+
+/* SHORT DESKTOP SCREENS */
+
+@media (max-height: 700px) and (min-width: 701px) {
+  .scratch-page {
+    padding-top: 15px;
+    padding-bottom: 12px;
+  }
+
+  .scratch-header {
+    margin-bottom: 16px;
+  }
+
+  .scratch-header h1 {
+    font-size: 40px;
+  }
+
+  .scratch-card {
+    height: 245px;
+  }
+
+  .scratch-instruction {
+    margin-top: 12px;
+  }
+
+  .scratch-gift-button {
+    margin-top: 14px;
+  }
+
+  .scratch-footer {
+    margin-top: 18px;
+  }
+}
+
+/* REDUCED MOTION */
+
+@media (prefers-reduced-motion: reduce) {
+  .scratch-stars span,
+  .scratch-particles span {
+    animation: none;
+  }
+}

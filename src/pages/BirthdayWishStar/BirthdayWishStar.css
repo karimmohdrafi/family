@@ -1,0 +1,729 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Great+Vibes&family=Montserrat:wght@400;500;600&display=swap');
+
+* {
+  box-sizing: border-box;
+}
+
+.wish-star-page {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  height: 100dvh;
+  min-height: 0;
+  overflow: hidden;
+  isolation: isolate;
+  background:
+    radial-gradient(ellipse at 50% 48%, rgba(69, 49, 113, 0.28), transparent 45%),
+    linear-gradient(180deg, #080b20 0%, #11132e 48%, #211b3d 78%, #090c20 100%);
+  color: #fff;
+  font-family: "Montserrat", sans-serif;
+}
+
+/* BACKGROUND SKY */
+
+.wish-night-sky {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  background:
+    radial-gradient(ellipse at 15% 20%, rgba(111, 103, 181, 0.16), transparent 30%),
+    radial-gradient(ellipse at 85% 30%, rgba(168, 109, 169, 0.13), transparent 28%),
+    radial-gradient(ellipse at 50% 80%, rgba(226, 161, 123, 0.09), transparent 38%);
+}
+
+/* MOON */
+
+.wish-moon {
+  position: absolute;
+  top: 8%;
+  right: 13%;
+  width: clamp(48px, 7vw, 88px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #fff9df, #e8d8b3 65%, #bcae9d);
+  box-shadow:
+    0 0 25px rgba(255, 237, 195, 0.3),
+    0 0 75px rgba(255, 222, 170, 0.14);
+  opacity: 0.88;
+}
+
+.wish-moon::after {
+  content: "";
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  top: -9px;
+  left: 13px;
+  border-radius: 50%;
+  background: #11132e;
+}
+
+/* STARS */
+
+.wish-stars {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.wish-stars span {
+  position: absolute;
+  width: 2px;
+  height: 2px;
+  border-radius: 50%;
+  background: #fff5d9;
+  box-shadow: 0 0 7px rgba(255, 240, 199, 0.9);
+  animation: wishTwinkle 3s ease-in-out infinite alternate;
+}
+
+.wish-stars span:nth-child(3n) {
+  width: 3px;
+  height: 3px;
+  background: #e9d4ff;
+}
+
+.wish-stars span:nth-child(5n) {
+  width: 1px;
+  height: 1px;
+}
+
+@keyframes wishTwinkle {
+  from {
+    opacity: 0.2;
+    transform: scale(0.7);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1.5);
+  }
+}
+
+/* CLOUDS */
+
+.wish-cloud {
+  position: absolute;
+  width: 35vw;
+  height: 65px;
+  border-radius: 50%;
+  background: rgba(119, 108, 153, 0.09);
+  filter: blur(25px);
+  pointer-events: none;
+}
+
+.cloud-one {
+  top: 34%;
+  left: -12%;
+}
+
+.cloud-two {
+  top: 56%;
+  right: -12%;
+  background: rgba(190, 130, 158, 0.08);
+}
+
+/* MOUNTAINS */
+
+.wish-mountain {
+  position: absolute;
+  left: -10%;
+  width: 120%;
+  pointer-events: none;
+}
+
+.mountain-back {
+  bottom: 7%;
+  height: 28%;
+  background: linear-gradient(180deg, #252342, #11152b);
+  clip-path: polygon(0 72%, 13% 35%, 23% 63%, 39% 15%, 52% 62%, 68% 24%, 82% 65%, 94% 34%, 100% 63%, 100% 100%, 0 100%);
+  opacity: 0.8;
+}
+
+.mountain-front {
+  bottom: 0;
+  height: 21%;
+  background: linear-gradient(180deg, #211d39, #090d20);
+  clip-path: polygon(0 44%, 15% 68%, 29% 32%, 43% 73%, 59% 37%, 74% 69%, 88% 35%, 100% 58%, 100% 100%, 0 100%);
+}
+
+/* FIRE BALLOON */
+
+.fire-balloon {
+  position: absolute;
+  z-index: 3;
+  top: 15%;
+  left: 17%;
+  width: clamp(75px, 10vw, 125px);
+  height: clamp(150px, 22vw, 245px);
+  animation: balloonFloat 6s ease-in-out infinite;
+  transform-origin: center center;
+}
+
+@keyframes balloonFloat {
+  0%, 100% {
+    transform: translateY(0) rotate(-3deg);
+  }
+  50% {
+    transform: translateY(-17px) rotate(3deg);
+  }
+}
+
+.balloon-glow {
+  position: absolute;
+  width: 150%;
+  height: 65%;
+  left: -25%;
+  top: 5%;
+  border-radius: 50%;
+  background: rgba(255, 151, 86, 0.17);
+  filter: blur(25px);
+}
+
+.balloon-body {
+  position: absolute;
+  top: 16%;
+  left: 10%;
+  width: 80%;
+  height: 54%;
+  overflow: hidden;
+  border-radius: 50% 50% 44% 44%;
+  background:
+    radial-gradient(ellipse at 35% 25%, #ffe4a4 0%, #f8a75c 22%, #c85b55 60%, #663d72 100%);
+  box-shadow:
+    inset -10px -12px 20px rgba(40, 19, 52, 0.35),
+    inset 7px 5px 15px rgba(255, 238, 187, 0.45),
+    0 0 25px rgba(255, 156, 99, 0.25);
+}
+
+.balloon-highlight {
+  position: absolute;
+  top: 12%;
+  left: 20%;
+  width: 18%;
+  height: 55%;
+  border-radius: 50%;
+  background: rgba(255, 255, 220, 0.38);
+  filter: blur(5px);
+  transform: rotate(18deg);
+}
+
+.balloon-pattern {
+  position: absolute;
+  inset: 0;
+  opacity: 0.3;
+  background: repeating-linear-gradient(
+    90deg,
+    transparent 0 18%,
+    rgba(255, 239, 198, 0.28) 19% 20%,
+    transparent 21% 39%
+  );
+}
+
+.balloon-neck {
+  position: absolute;
+  top: 68%;
+  left: 44%;
+  width: 12%;
+  height: 7%;
+  background: #c97855;
+  clip-path: polygon(0 0, 100% 0, 65% 100%, 35% 100%);
+}
+
+.balloon-basket {
+  position: absolute;
+  top: 84%;
+  left: 36%;
+  width: 28%;
+  height: 12%;
+  border: 2px solid #b77b55;
+  border-radius: 2px 2px 8px 8px;
+  background: linear-gradient(90deg, #5c3c3b, #a36c4e, #4c343d);
+  box-shadow: 0 5px 12px rgba(0, 0, 0, 0.35);
+}
+
+.balloon-rope {
+  position: absolute;
+  top: 72%;
+  left: 28%;
+  width: 44%;
+  height: 14%;
+  border-left: 1px solid #d5a47a;
+  border-right: 1px solid #d5a47a;
+}
+
+.balloon-flame {
+  position: absolute;
+  z-index: 2;
+  top: 66%;
+  left: 42%;
+  width: 16%;
+  height: 15%;
+  display: flex;
+  justify-content: center;
+  gap: 3px;
+}
+
+.balloon-flame span {
+  width: 50%;
+  height: 100%;
+  border-radius: 50% 50% 50% 50%;
+  background: linear-gradient(to top, #ff613b, #ffcf76, #fff4bd);
+  filter: blur(2px);
+  box-shadow: 0 0 12px #ff9a4a;
+  animation: flameGlow 0.8s ease-in-out infinite alternate;
+}
+
+.balloon-flame span:nth-child(2) {
+  animation-delay: 0.3s;
+}
+
+@keyframes flameGlow {
+  from {
+    transform: scaleY(0.8);
+    opacity: 0.7;
+  }
+  to {
+    transform: scaleY(1.2);
+    opacity: 1;
+  }
+}
+
+/* MAIN STAR AREA */
+
+.wish-star-reveal {
+  position: absolute;
+  z-index: 5;
+  top: 47%;
+  left: 50%;
+  width: min(90%, 560px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  transform: translate(-50%, -50%);
+}
+
+.star-aura {
+  position: absolute;
+  z-index: -1;
+  top: 0;
+  width: clamp(170px, 26vw, 290px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(255, 221, 155, 0.22) 0%,
+    rgba(213, 155, 220, 0.1) 38%,
+    transparent 72%
+  );
+  filter: blur(12px);
+  animation: auraPulse 4s ease-in-out infinite;
+}
+
+@keyframes auraPulse {
+  0%, 100% {
+    transform: scale(0.88);
+    opacity: 0.65;
+  }
+  50% {
+    transform: scale(1.15);
+    opacity: 1;
+  }
+}
+
+/* ORBITS */
+
+.star-orbit {
+  position: absolute;
+  top: -4px;
+  width: clamp(145px, 21vw, 230px);
+  aspect-ratio: 1;
+  border: 1px solid rgba(255, 224, 171, 0.24);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.orbit-one {
+  transform: rotateX(65deg) rotate(-25deg);
+}
+
+.orbit-two {
+  width: clamp(170px, 25vw, 270px);
+  border-color: rgba(206, 166, 236, 0.18);
+  transform: rotateX(65deg) rotate(45deg);
+}
+
+/* STAR BUTTON */
+
+.magical-wish-star {
+  position: relative;
+  z-index: 2;
+  width: clamp(105px, 15vw, 155px);
+  aspect-ratio: 1;
+  border: 0;
+  outline: none;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 35% 28%, #fffde9 0%, #ffe6a6 18%, #e9b85e 43%, #a56b70 75%, #59446e 100%);
+  box-shadow:
+    0 0 20px rgba(255, 222, 148, 0.65),
+    0 0 55px rgba(255, 194, 115, 0.38),
+    0 0 110px rgba(223, 158, 207, 0.2),
+    inset 0 0 18px rgba(255, 255, 255, 0.65);
+  transition: transform 0.35s ease, box-shadow 0.35s ease;
+  animation: starBreathing 3s ease-in-out infinite;
+}
+
+.magical-wish-star::before {
+  content: "";
+  position: absolute;
+  inset: -12px;
+  border: 1px solid rgba(255, 226, 167, 0.55);
+  border-radius: 50%;
+  box-shadow: 0 0 18px rgba(255, 215, 150, 0.25);
+}
+
+.magical-wish-star::after {
+  content: "";
+  position: absolute;
+  inset: -23px;
+  border: 1px solid rgba(226, 192, 240, 0.2);
+  border-radius: 50%;
+}
+
+.magical-wish-star span {
+  color: #fff9df;
+  font-size: clamp(55px, 8vw, 85px);
+  line-height: 1;
+  text-shadow:
+    0 0 8px #fff,
+    0 0 20px #ffdc8e,
+    0 0 35px #ffb95e;
+}
+
+.magical-wish-star:hover {
+  transform: scale(1.1);
+  box-shadow:
+    0 0 30px rgba(255, 222, 148, 0.85),
+    0 0 75px rgba(255, 194, 115, 0.55),
+    0 0 130px rgba(223, 158, 207, 0.3);
+}
+
+.magical-wish-star:focus-visible {
+  outline: 2px solid #fff2c9;
+  outline-offset: 18px;
+}
+
+@keyframes starBreathing {
+  0%, 100% {
+    filter: brightness(0.95);
+  }
+  50% {
+    filter: brightness(1.18);
+  }
+}
+
+/* TEXT */
+
+.star-message {
+  margin: clamp(38px, 5vw, 55px) 0 0;
+  color: #fff0d7;
+  font-family: "Great Vibes", cursive;
+  font-size: clamp(30px, 5vw, 48px);
+  line-height: 1.15;
+  font-weight: 400;
+  text-shadow: 0 0 18px rgba(255, 218, 166, 0.4);
+}
+
+.star-instruction {
+  margin: 17px 0 0;
+  color: rgba(255, 226, 191, 0.72);
+  font-size: clamp(8px, 1.2vw, 10px);
+  letter-spacing: clamp(2px, 0.5vw, 4px);
+  font-weight: 500;
+}
+
+/* BOTTOM LIGHT */
+
+.wish-bottom-glow {
+  position: absolute;
+  z-index: 1;
+  left: 50%;
+  bottom: 5%;
+  width: min(75vw, 700px);
+  height: 90px;
+  transform: translateX(-50%);
+  background: radial-gradient(ellipse, rgba(255, 180, 130, 0.17), transparent 70%);
+  filter: blur(20px);
+  pointer-events: none;
+}
+
+.wish-ground {
+  position: absolute;
+  z-index: 2;
+  bottom: -50px;
+  left: 50%;
+  width: 120%;
+  height: 100px;
+  transform: translateX(-50%);
+  border-radius: 50%;
+  background: rgba(5, 9, 24, 0.55);
+  filter: blur(20px);
+}
+
+/* TABLET */
+
+@media (max-width: 900px) {
+  .fire-balloon {
+    left: 10%;
+    top: 17%;
+  }
+
+  .wish-moon {
+    right: 10%;
+    top: 8%;
+  }
+
+  .wish-star-reveal {
+    top: 49%;
+  }
+}
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+  .wish-star-page {
+    min-height: 100svh;
+  }
+
+  .wish-moon {
+    top: 8%;
+    right: 9%;
+    width: 48px;
+  }
+
+  .fire-balloon {
+    top: 13%;
+    left: 7%;
+    width: 75px;
+    height: 150px;
+  }
+
+  .wish-star-reveal {
+    top: 49%;
+    width: 94%;
+  }
+
+  .magical-wish-star {
+    width: 112px;
+  }
+
+  .star-orbit {
+    width: 155px;
+  }
+
+  .orbit-two {
+    width: 180px;
+  }
+
+  .star-aura {
+    width: 190px;
+  }
+
+  .star-message {
+    margin-top: 38px;
+    font-size: clamp(29px, 8vw, 38px);
+  }
+
+  .star-instruction {
+    margin-top: 14px;
+    font-size: 8px;
+    letter-spacing: 2px;
+  }
+
+  .mountain-back {
+    height: 23%;
+    bottom: 6%;
+  }
+
+  .mountain-front {
+    height: 17%;
+  }
+
+  .wish-cloud {
+    width: 55vw;
+    height: 45px;
+  }
+}
+
+/* SMALL MOBILE */
+
+@media (max-width: 380px) {
+  .fire-balloon {
+    top: 12%;
+    left: 5%;
+    width: 65px;
+    height: 130px;
+  }
+
+  .wish-moon {
+    width: 40px;
+  }
+
+  .magical-wish-star {
+    width: 98px;
+  }
+
+  .magical-wish-star span {
+    font-size: 55px;
+  }
+
+  .star-orbit {
+    width: 140px;
+  }
+
+  .orbit-two {
+    width: 160px;
+  }
+
+  .star-aura {
+    width: 165px;
+  }
+
+  .star-message {
+    margin-top: 34px;
+    font-size: 29px;
+  }
+
+  .star-instruction {
+    font-size: 7px;
+    letter-spacing: 1.6px;
+  }
+}
+
+/* SHORT SCREENS */
+
+@media (max-height: 650px) {
+  .wish-moon {
+    top: 5%;
+    width: 42px;
+  }
+
+  .fire-balloon {
+    top: 9%;
+    width: 65px;
+    height: 130px;
+  }
+
+  .wish-star-reveal {
+    top: 52%;
+  }
+
+  .magical-wish-star {
+    width: 90px;
+  }
+
+  .magical-wish-star span {
+    font-size: 52px;
+  }
+
+  .star-orbit {
+    width: 130px;
+  }
+
+  .orbit-two {
+    width: 150px;
+  }
+
+  .star-aura {
+    width: 155px;
+  }
+
+  .star-message {
+    margin-top: 30px;
+    font-size: 30px;
+  }
+
+  .star-instruction {
+    margin-top: 10px;
+  }
+
+  .mountain-back {
+    height: 20%;
+  }
+
+  .mountain-front {
+    height: 14%;
+  }
+}
+
+/* LANDSCAPE MOBILE */
+
+@media (max-height: 480px) and (orientation: landscape) {
+  .wish-moon {
+    top: 5%;
+    right: 8%;
+    width: 38px;
+  }
+
+  .fire-balloon {
+    top: 8%;
+    left: 10%;
+    width: 55px;
+    height: 110px;
+  }
+
+  .wish-star-reveal {
+    top: 51%;
+  }
+
+  .magical-wish-star {
+    width: 72px;
+  }
+
+  .magical-wish-star span {
+    font-size: 42px;
+  }
+
+  .star-orbit {
+    width: 105px;
+  }
+
+  .orbit-two {
+    width: 125px;
+  }
+
+  .star-aura {
+    width: 130px;
+  }
+
+  .star-message {
+    margin-top: 22px;
+    font-size: 25px;
+  }
+
+  .star-instruction {
+    margin-top: 7px;
+    font-size: 7px;
+  }
+}
+
+/* ACCESSIBILITY */
+
+@media (prefers-reduced-motion: reduce) {
+  .wish-stars span,
+  .fire-balloon,
+  .balloon-flame span,
+  .star-aura,
+  .magical-wish-star {
+    animation: none !important;
+  }
+
+  .magical-wish-star {
+    transition: none;
+  }
+}

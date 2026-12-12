@@ -1,0 +1,75 @@
+
+@import url("https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Montserrat:wght@400;500;600&display=swap");
+
+* {
+  box-sizing: border-box;
+}
+
+.first-page {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100vh;
+  height: 100dvh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  padding: 24px;
+  background:
+    radial-gradient(
+      circle at 50% 45%,
+      rgba(103, 61, 145, 0.2),
+      transparent 55%
+    ),
+    #05030a;
+}
+
+.first-text {
+  max-width: 900px;
+  color: #fff4df;
+  font-family: "Cormorant Garamond", serif;
+  font-size: clamp(30px, 5.2vw, 72px);
+  font-weight: 600;
+  line-height: 1.35;
+  letter-spacing: 0.015em;
+  text-align: center;
+  text-wrap: balance;
+  text-shadow:
+    0 0 18px rgba(239, 204, 142, 0.18),
+    0 0 55px rgba(151, 102, 213, 0.2);
+  opacity: 0;
+  animation: firstTextReveal 1.3s ease forwards;
+}
+
+@keyframes firstTextReveal {
+  0% {
+    opacity: 0;
+    transform: translateY(22px);
+    filter: blur(8px);
+  }
+
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+  }
+}
+
+@media (max-width: 600px) {
+  .first-page {
+    padding: 22px;
+  }
+
+  .first-text {
+    font-size: clamp(29px, 8vw, 46px);
+    line-height: 1.4;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .first-text {
+    animation: none;
+    opacity: 1;
+  }
+}

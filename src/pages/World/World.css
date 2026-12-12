@@ -1,0 +1,64 @@
+.world-container {
+  position: relative;
+  width: 100vw;
+  height: 100dvh;
+  background: radial-gradient(circle at center, #0d1326 0%, #04060d 100%);
+  overflow: hidden;
+  font-family: 'Poppins', sans-serif;
+  user-select: none;
+}
+
+/* Random Position Wish Box (Sized for 5 simultaneous items) */
+.world-wish-box {
+  position: absolute;
+  max-width: 44vw;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  opacity: 0;
+  animation: popFade15s 1.5s ease-in-out forwards;
+  z-index: 5;
+}
+
+.wish-lang-tag {
+  font-size: clamp(0.65rem, 1.8vw, 0.85rem);
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  opacity: 0.85;
+  font-weight: 500;
+}
+
+.wish-main-text {
+  margin: 0;
+  font-size: clamp(1rem, 3.2vw, 1.85rem);
+  font-weight: 700;
+  line-height: 1.2;
+  word-break: break-word;
+}
+
+/* Mobile responsiveness so 5 wishes never collide */
+@media (max-width: 600px) {
+  .world-wish-box {
+    max-width: 46vw;
+  }
+}
+
+/* 1.5 Seconds Entry -> Hold -> Exit Animation */
+@keyframes popFade15s {
+  0% {
+    opacity: 0;
+    scale: 0.85;
+  }
+  18% {
+    opacity: 1;
+    scale: 1;
+  }
+  82% {
+    opacity: 1;
+    scale: 1;
+  }
+  100% {
+    opacity: 0;
+    scale: 1.05;
+  }
+}
